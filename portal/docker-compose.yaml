@@ -1,0 +1,17 @@
+services:
+  app:
+    container_name: {{CLIENT}}-portal
+    image: {{CLIENT}}-portal:latest
+    ports:
+      - "80:80"
+    env_file:
+      - /opt/{{CLIENT}}-apps/{{CLIENT}}-portal/.env
+    environment:
+      APP_VERSION: "1.0"
+    volumes:
+      - laravel_storage:/var/www/html/storage
+      - /data/portal-kyc:/data/portal-kyc
+    restart: unless-stopped
+
+volumes:
+  laravel_storage:
