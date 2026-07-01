@@ -7,8 +7,8 @@ services:
     ports:
       - "9000:9000"
     volumes:
-      # configs (bind mounts)
-      - /root/projects/halalpay-portal-main:/var/www/html
+      # YOUR_CODE_DIRECTORY
+      - /mnt/e/rays-data/systems/halalpay/ussd:/var/www/html
     restart: unless-stopped
     networks:
       - {{NETWORK_NAME}}
