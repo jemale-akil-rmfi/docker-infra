@@ -8,7 +8,7 @@ services:
       - "9000:9000"
     volumes:
       # YOUR_CODE_DIRECTORY
-      - /mnt/e/rays-data/systems/halalpay/ussd:/var/www/html
+      - /mnt/e/rays-data/systems/halalpay/ussd:/app
     restart: unless-stopped
     networks:
       - {{NETWORK_NAME}}
@@ -31,6 +31,16 @@ services:
       - {{NETWORK_NAME}}
     depends_on:
       - {{CLIENT}}-ussd
+
+  # 3. Redis server if needed
+  redis:
+    image: redis:latest
+    container_name: redis-server
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - {{NETWORK_NAME}}
 
 networks:
   {{NETWORK_NAME}}:
