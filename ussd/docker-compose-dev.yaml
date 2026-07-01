@@ -1,0 +1,37 @@
+# USSD conatiner using Nginx
+services:
+  # 1. Plain PHP Application Server
+  {{CLIENT}}-ussd:
+    image: {{YOUR-USSD-IMAGE}}
+    container_name: {{CLIENT}}-ussd
+    ports:
+      - "9000:9000"
+    volumes:
+      # configs (bind mounts)
+      - /root/projects/halalpay-portal-main:/var/www/html
+    restart: unless-stopped
+    networks:
+      - {{NETWORK_NAME}}
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  # 2. Web Server / Reverse Proxy
+  webserver:
+    image: nginx:alpine
+    container_name: nginx-ussd-webserver
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ussd-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - {{NETWORK_NAME}}
+    depends_on:
+      - {{CLIENT}}-ussd
+
+networks:
+  {{NETWORK_NAME}}:
+    external: true
